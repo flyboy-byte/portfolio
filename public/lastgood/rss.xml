@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Logan Night — Blog</title>
+    <link>https://logannightingale.com/blog</link>
+    <description>Write-ups of projects: what was built, what failed, what shipped.</description>
+
+  </channel>
+</rss>
