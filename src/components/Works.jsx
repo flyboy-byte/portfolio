@@ -26,9 +26,9 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
     <a href={source_code_link} target="_blank" rel="noopener noreferrer">
     <Tilt
       options={{ max: isMobile ? 0 : 45, scale: 1, speed: 450 }}
-      className="bg-tertiary p-5 rounded-2xl sm:w-[360px] w-full cursor-pointer"
+      className="bg-tertiary p-4 sm:p-5 rounded-2xl sm:w-[360px] w-full cursor-pointer"
     >
-      <div className="relative w-full h-[200px]">
+      <div className="relative w-full aspect-[8/5] sm:aspect-auto sm:h-[200px]">
         <img
           src={image}
           alt={name}
@@ -41,11 +41,11 @@ const ProjectCard = ({ name, description, tags, image, source_code_link }) => {
           </div>
         </div>
       </div>
-      <div className="mt-5">
-        <h3 className="text-white font-bold text-[24px]">{name}</h3>
+      <div className="mt-3 sm:mt-5">
+        <h3 className="text-white font-bold text-[20px] sm:text-[24px]">{name}</h3>
         <p className="mt-2 text-secondary text-[14px]">{description}</p>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mt-3 sm:mt-4 flex flex-wrap gap-2">
         {tags.map((t) => (
           <p key={t.name} className={`text-[14px] ${t.color}`}>
             #{t.name}
@@ -72,7 +72,7 @@ const Works = () => (
         Apps, firmware and hardware designs I build to solve real problems.
       </motion.p>
     </div>
-    <div className="mt-12 flex flex-wrap justify-center gap-7">
+    <div className="mt-6 sm:mt-12 flex flex-wrap justify-center gap-4 sm:gap-7">
       {projects.map((p, i) => (
         <ProjectCard key={`proj-${i}`} {...p} />
       ))}
