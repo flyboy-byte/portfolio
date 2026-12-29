@@ -1,0 +1,1 @@
+import{r as e}from"./three-vendor-d9c1dbbc.js";const f=(t="200px")=>{const r=e.useRef(null),[o,c]=e.useState(!0);return e.useEffect(()=>{const n=r.current;if(!n||typeof IntersectionObserver>"u")return;const s=new IntersectionObserver(([i])=>c(i.isIntersecting),{rootMargin:t});return s.observe(n),()=>s.disconnect()},[t]),[r,o]};export{f as u};
