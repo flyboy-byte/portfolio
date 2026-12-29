@@ -51,7 +51,8 @@ const Computer = ({ url, isMobile }) => {
 
   useEffect(() => {
     reduceMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const max = gl.capabilities.getMaxAnisotropy();
+    // phones get less anisotropy to save GPU time and memory
+    const max = Math.min(gl.capabilities.getMaxAnisotropy(), isMobile ? 4 : 16);
     let screen = null;
     scene.traverse((o) => {
       if (!o.isMesh || !o.material) return;
@@ -143,7 +144,7 @@ const Computer = ({ url, isMobile }) => {
 const Memo = React.memo(Computer);
 
 const ComputersCanvas = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 768px)").matches);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -159,7 +160,7 @@ const ComputersCanvas = () => {
       key={isMobile ? "m" : "d"}
       frameloop="demand"
       shadows={!isMobile}
-      dpr={[1, 2]}
+      dpr={isMobile ? [1, 1.5] : [1, 2]}
       camera={{ position: [20, 3, 5], fov: isMobile ? 52 : 25 }}
       gl={{ preserveDrawingBuffer: true }}
       style={{ touchAction: isMobile ? "pan-y" : undefined }}
