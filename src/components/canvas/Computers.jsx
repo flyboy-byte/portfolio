@@ -6,11 +6,10 @@ import CanvasLoader from "../Loader";
 import SolderStation from "./SolderStation";
 import { log3d } from "../Debug3D";
 
-// Phones get the desk as it was when it last ran well on a real one. These URL
-// flags narrow down a crash on a device: ?station adds the soldering bench back,
-// ?bare also drops the glow, fan colours and cursor blink.
+// URL flags to narrow down a crash on a real device: ?nobench drops the soldering
+// bench, ?bare drops the glow, fan colours and cursor blink.
 const flags = new URLSearchParams(window.location.search);
-const WITH_STATION = flags.has("station");
+const NO_BENCH = flags.has("nobench");
 const BARE = flags.has("bare");
 
 const DESKTOP_GLTF = "/models/desktop_pc/scene.gltf";
@@ -59,7 +58,7 @@ const Computer = ({ url, isMobile }) => {
 
   useEffect(() => {
     reduceMotion.current = BARE || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    log3d(`desk: ${isMobile ? "phone" : "desktop"}, station ${!isMobile || WITH_STATION}, bare ${BARE}`);
+    log3d(`desk: ${isMobile ? "phone" : "desktop"}, bench ${!NO_BENCH}, bare ${BARE}`);
     // phones get less anisotropy to save GPU time and memory
     const max = Math.min(gl.capabilities.getMaxAnisotropy(), isMobile ? 4 : 16);
     let screen = null;
@@ -143,7 +142,7 @@ const Computer = ({ url, isMobile }) => {
       <pointLight intensity={1} />
       <group ref={group} position={isMobile ? [-0.15, 0, 0.55] : [0, 0, 0]}>
         <primitive object={scene} scale={0.75} position={[0, -3.25, -1.5]} rotation={[-0.01, -0.2, -0.1]}>
-          {(!isMobile || WITH_STATION) && <SolderStation />}
+          {!NO_BENCH && <SolderStation />}
         </primitive>
       </group>
     </mesh>

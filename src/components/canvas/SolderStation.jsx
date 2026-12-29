@@ -33,7 +33,8 @@ const WISPS = 4;
 
 // Drawn at 2x the layout size so small text and traces stay crisp when the camera gets close.
 // 2x textures on desktop; phones have far less GPU memory
-const TEX_SCALE = window.matchMedia("(max-width: 768px)").matches ? 1 : 2;
+const PHONE = window.matchMedia("(max-width: 768px)").matches;
+const TEX_SCALE = PHONE ? 1 : 2;
 
 const canvasTexture = (w, h, draw, anisotropy = 1) => {
   const c = document.createElement("canvas");
@@ -111,12 +112,24 @@ const useMaterials = () => {
   const { gl } = useThree();
   return useMemo(() => {
     // A small studio reflection map, applied only to this bench, so metal reads as metal without relighting the desk model.
-    const aniso = gl.capabilities.getMaxAnisotropy();
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    pmrem.dispose();
+    // Phones skip the map: building it is a burst of heavy GPU work at load, the kind that can drop the WebGL context.
+    // Without it full metals render black, so they are turned down to take the scene lights instead.
+    const aniso = Math.min(gl.capabilities.getMaxAnisotropy(), PHONE ? 4 : 16);
+    let env = null;
+    if (!PHONE) {
+      const pmrem = new THREE.PMREMGenerator(gl);
+      env = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+      pmrem.dispose();
+    }
     const std = (color, roughness, metalness = 0, extra = {}) =>
-      new THREE.MeshStandardMaterial({ color, roughness, metalness, envMap: env, envMapIntensity: 0.55, ...extra });
+      new THREE.MeshStandardMaterial({
+        color,
+        roughness,
+        metalness: PHONE ? metalness * 0.35 : metalness,
+        envMap: env,
+        envMapIntensity: 0.55,
+        ...extra,
+      });
     return {
       body: std("#1a1c24", 0.45, 0.3),
       panel: std("#0d0e13", 0.3, 0.2),
