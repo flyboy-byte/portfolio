@@ -38,8 +38,19 @@ const ExperienceCard = ({ experience }) => (
       </p>
     </div>
 
+    {experience.badges && (
+      <ul className="mt-5 grid grid-cols-2 gap-2 list-none">
+        {experience.badges.map(({ code, name }) => (
+          <li key={code} className="rounded-lg border border-[#915EFF]/40 bg-primary/60 px-3 py-2">
+            <span className="block font-mono text-accent text-[18px] leading-tight">{code}</span>
+            <span className="block text-white-100 text-[12px] leading-snug">{name}</span>
+          </li>
+        ))}
+      </ul>
+    )}
+
     <ul className="mt-5 list-disc ml-5 space-y-2">
-      {experience.points.map((point, index) => (
+      {experience.points?.map((point, index) => (
         <li
           key={`experience-point-${index}`}
           className="text-white-100 text-[14px] pl-1 tracking-wider"

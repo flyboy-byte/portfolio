@@ -175,7 +175,7 @@ This is the only file that needs editing for most content changes. It imports im
 
 ### Section render order in App.jsx
 ```
-Navbar → Hero → About → Experience → Tech → Works → Contact
+Navbar → Hero → About → Works → Contributions → Experience → Tech → Contact
 ```
 
 ### navLinks
