@@ -1,5 +1,6 @@
 import React, { Suspense, useEffect, useRef, useState } from "react";
 import CanvasBoundary from "./CanvasBoundary";
+import { log3d } from "./Debug3D";
 
 // True once the page itself has loaded and the browser has a free moment.
 const useAfterLoad = () => {
@@ -31,6 +32,7 @@ const Scene3D = ({ children }) => {
     const el = ref.current;
     if (!el) return;
     const onLost = () => {
+      log3d("scene context lost");
       setLosses((n) => n + 1);
       setWaiting(true);
     };
