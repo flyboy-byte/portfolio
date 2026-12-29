@@ -14,7 +14,6 @@ export const hamLogo    = "/icons/ham.svg";
 export const dragTree   = "/projects/drag-tree.svg";
 export const discTracker = "/projects/disc-tracker.svg";
 export const portfolioSite = "/projects/portfolio.svg";
-export const moomooTrader  = "/projects/moomoo-trader.svg";
 export const crosslight    = "/projects/crosslight.svg";
 export const riscvPico     = "/projects/riscv-pico.svg";
 export const github     = "/icons/github.svg";

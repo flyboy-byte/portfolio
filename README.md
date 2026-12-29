@@ -37,7 +37,7 @@ See [docs/STATE.md](./docs/STATE.md) for current state and open threads, and [ag
 
 - **3D Hero**: Interactive desktop PC model with typewriter skill cycling. Self-hosted in `public/models/`; phones get an optimized GLB (see [docs/3D_PLAN.md](./docs/3D_PLAN.md)).
 - **Maker-Centric**: GM ASEP, ASE A1/A2/A3/A4/A5/A6/A7/A9, Extra Class ham radio.
-- **Project Cards**: crosslight, drag-tree, disc-tracker, portfolio, riscv-pico, moomoo-trader with self-hosted card art in `public/projects/`.
+- **Project Cards**: crosslight, drag-tree, disc-tracker, portfolio, riscv-pico with self-hosted card art in `public/projects/`.
 - **Tech Stack Balls**: Linux, Git, Arduino, Python, TypeScript, React, Three.js, Bash.
 - **Contact Form**: Live EmailJS integration.
 - **Blog**: Markdown posts in `src/posts/` with drafts, RSS and syntax highlighting; see [docs/BLOG.md](./docs/BLOG.md).

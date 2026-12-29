@@ -1,4 +1,4 @@
-import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs, threejs, bash, gmLogo, aseLogo, hamLogo, dragTree, discTracker, portfolioSite, moomooTrader, crosslight, riscvPico } from "../assets";
+import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs, threejs, bash, gmLogo, aseLogo, hamLogo, dragTree, discTracker, portfolioSite, crosslight, riscvPico } from "../assets";
   export const navLinks = [
     { id: "about", title: "About" },
     { id: "work", title: "Credentials" },
@@ -88,12 +88,5 @@ import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs
       tags: [{ name: "C", color: "blue-text-gradient" }, { name: "RISC-V", color: "green-text-gradient" }, { name: "Embedded Linux", color: "pink-text-gradient" }],
       image: riscvPico,
       source_code_link: "https://github.com/flyboy-byte/riscv-pico",
-    },
-    {
-      name: "moomoo-trader",
-      description: "Systematic strategy research and paper-trading platform on the Moomoo API — three validated strategies with backtesting, walk-forward validation, and live dashboards. Paper trading only, no live orders.",
-      tags: [{ name: "Python", color: "blue-text-gradient" }, { name: "Trading", color: "green-text-gradient" }, { name: "Backtesting", color: "pink-text-gradient" }],
-      image: moomooTrader,
-      source_code_link: "https://github.com/flyboy-byte/moomoo-trader",
     },
   ];
