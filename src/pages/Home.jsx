@@ -3,8 +3,8 @@ import { About, Contact, Contributions, Experience, Hero, Navbar, StarsCanvas, T
 import Scene3D from "../components/Scene3D";
 import Debug3D from "../components/Debug3D";
 
-// ?nostars leaves out the second WebGL canvas, to narrow down a crash on a device.
-const STARS = !new URLSearchParams(window.location.search).has("nostars");
+// Phones get one WebGL context, for the desk. The stars would be a second one.
+const STARS = !window.matchMedia("(max-width: 768px)").matches;
 
 const Home = () => (
   <div className="relative z-0 bg-primary">

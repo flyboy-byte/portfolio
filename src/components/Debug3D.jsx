@@ -9,22 +9,28 @@ export const log3d = (text) => {
   if (debugOn) lines.push(`${((Date.now() - started) / 1000).toFixed(1)}s ${text}`);
 };
 
-const probe = () => {
-  const gl = document.createElement("canvas").getContext("webgl2");
-  if (!gl) return "WebGL2: unavailable";
-  const info = gl.getExtension("WEBGL_debug_renderer_info");
-  const text = `WebGL2: ok, ${info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : "GPU hidden"}, max texture ${gl.getParameter(gl.MAX_TEXTURE_SIZE)}`;
-  gl.getExtension("WEBGL_lose_context")?.loseContext();
-  return text;
-};
-
 if (debugOn) {
-  log3d(probe());
+  let lost = false;
   log3d(`screen ${window.innerWidth}x${window.innerHeight} @${window.devicePixelRatio}`);
   window.addEventListener("error", (e) => log3d(`error: ${e.message || e.target?.src || "load failed"}`), true);
   window.addEventListener("unhandledrejection", (e) => log3d(`rejected: ${e.reason?.message || e.reason}`));
-  document.addEventListener("webglcontextcreationerror", (e) => log3d(`create failed: ${e.statusMessage}`), true);
-  document.addEventListener("webglcontextlost", (e) => log3d(`context lost (${e.target.clientWidth}x${e.target.clientHeight})`), true);
+  document.addEventListener(
+    "webglcontextcreationerror",
+    (e) => {
+      // Nothing had crashed on this visit yet, so the browser was already refusing this site.
+      if (!lost) log3d("BLOCKED BEFORE START: close the browser completely and try again");
+      log3d(`create failed: ${e.statusMessage}`);
+    },
+    true
+  );
+  document.addEventListener(
+    "webglcontextlost",
+    (e) => {
+      lost = true;
+      log3d(`context lost (${e.target.clientWidth}x${e.target.clientHeight})`);
+    },
+    true
+  );
 }
 
 const Debug3D = () => {
