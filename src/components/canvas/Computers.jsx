@@ -1,10 +1,11 @@
-import React, { Suspense, useEffect, useRef, useState } from "react";
+import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import CanvasLoader from "../Loader";
 import SolderStation from "./SolderStation";
 import { log3d } from "../Debug3D";
+import { softMips, softMipScene } from "../../utils/softMips";
 
 // URL flags to narrow down a crash on a real device: ?nobench drops the soldering
 // bench, ?bare drops the glow, fan colours and cursor blink.
@@ -48,16 +49,22 @@ void main() {`
 
 const Computer = ({ url, isMobile }) => {
   const { scene } = useGLTF(url);
+  // Phones only, and during render: the textures must be ready before the first upload.
+  useMemo(() => isMobile && softMipScene(scene), [scene, isMobile]);
   const group = useRef();
   const spot = useRef();
   const { invalidate, gl } = useThree();
   const visible = useRef(true);
   const reduceMotion = useRef(false);
+  const frames = useRef(0);
   const glow = useRef(null);
   const blink = useRef({ mat: null, on: null, off: null, state: true });
 
   useEffect(() => {
     reduceMotion.current = BARE || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const context = gl.getContext();
+    const info = context.getExtension("WEBGL_debug_renderer_info");
+    log3d(`gpu: ${info ? context.getParameter(info.UNMASKED_RENDERER_WEBGL) : "hidden"}`);
     log3d(`desk: ${isMobile ? "phone" : "desktop"}, bench ${!NO_BENCH}, bare ${BARE}`);
     // phones get less anisotropy to save GPU time and memory
     const max = Math.min(gl.capabilities.getMaxAnisotropy(), isMobile ? 4 : 16);
@@ -85,6 +92,7 @@ const Computer = ({ url, isMobile }) => {
       off.flipY = false;
       off.colorSpace = THREE.SRGBColorSpace;
       off.anisotropy = max;
+      if (isMobile) softMips(off);
       blink.current = { mat: screen.material, on, off, state: true };
     });
 
@@ -118,6 +126,7 @@ const Computer = ({ url, isMobile }) => {
   // The canvas is demand-driven, so every moving thing needs invalidate() each frame, and only while the hero is on screen.
   // Mobile has no OrbitControls, so a slow sway also keeps the scene alive.
   useFrame(({ clock }) => {
+    if (++frames.current === 120) log3d("desk still drawing after 120 frames");
     if (reduceMotion.current) return;
     const t = clock.elapsedTime;
     hueUniform.value = t * 0.8;
@@ -170,14 +179,15 @@ const ComputersCanvas = () => {
       shadows={!isMobile}
       dpr={isMobile ? [1, 1.5] : [1, 2]}
       camera={{ position: [20, 3, 5], fov: isMobile ? 52 : 25 }}
-      gl={{ preserveDrawingBuffer: !isMobile }}
+      gl={{ antialias: !isMobile, preserveDrawingBuffer: !isMobile }}
       style={{ touchAction: isMobile ? "pan-y" : undefined }}
     >
       <Suspense fallback={<CanvasLoader />}>
         {!isMobile && <OrbitControls enableZoom={false} maxPolarAngle={Math.PI / 2} minPolarAngle={Math.PI / 2} />}
         <Memo url={isMobile ? MOBILE_GLB : DESKTOP_GLTF} isMobile={isMobile} />
       </Suspense>
-      <Preload all />
+      {/* Preload renders the scene six extra times up front, which phones can do without */}
+      {!isMobile && <Preload all />}
     </Canvas>
   );
 };

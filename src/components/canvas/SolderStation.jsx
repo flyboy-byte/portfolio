@@ -3,6 +3,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { softMips } from "../../utils/softMips";
 
 // A soldering bench where the left speaker was: a temperature-controlled station, the iron in a cone-coil stand with brass
 // wool, helping hands holding a populated board, and a solder spool. Built from primitives in centimetres (the keyboard is
@@ -46,7 +47,7 @@ const canvasTexture = (w, h, draw, anisotropy = 1) => {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   t.anisotropy = anisotropy;
-  return t;
+  return PHONE ? softMips(t) : t;
 };
 
 // Board artwork: solder mask, traces, pads and silkscreen, so the PCB reads as a real board rather than a green slab.
