@@ -32,7 +32,8 @@ const IRON_LEN = 19;
 const WISPS = 4;
 
 // Drawn at 2x the layout size so small text and traces stay crisp when the camera gets close.
-const TEX_SCALE = 2;
+// 2x textures on desktop; phones have far less GPU memory
+const TEX_SCALE = window.matchMedia("(max-width: 768px)").matches ? 1 : 2;
 
 const canvasTexture = (w, h, draw, anisotropy = 1) => {
   const c = document.createElement("canvas");

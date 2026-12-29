@@ -7,9 +7,10 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
-          "motion": ["framer-motion"],
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler|prop-types|react-is|object-assign)\/|commonjsHelpers|vite\/preload-helper/.test(id)) return "react-vendor";
+          if (/node_modules\/(three|@react-three)\//.test(id)) return "three-vendor";
+          if (/node_modules\/framer-motion\//.test(id)) return "motion";
         },
       },
     },

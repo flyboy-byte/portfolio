@@ -1,8 +1,8 @@
-import React, { Suspense } from "react";
+import React from "react";
   import { motion } from "framer-motion";
   import { styles } from "../styles";
   import { ComputersCanvas } from "./canvas";
-import CanvasBoundary from "./CanvasBoundary";
+import Scene3D from "./Scene3D";
   import Typewriter from "typewriter-effect";
   const Hero = () => (
     <section className="relative w-full h-screen mx-auto">
@@ -24,7 +24,7 @@ import CanvasBoundary from "./CanvasBoundary";
           </p>
         </div>
       </div>
-      <CanvasBoundary><Suspense fallback={null}><ComputersCanvas /></Suspense></CanvasBoundary>
+      <Scene3D><ComputersCanvas /></Scene3D>
       <div className="absolute bottom-10 w-full flex justify-center items-center">
         <a href="#about">
           <div className="w-[35px] h-[64px] rounded-3xl border-4 border-secondary flex justify-center items-start p-2">
