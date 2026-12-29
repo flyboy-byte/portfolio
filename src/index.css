@@ -176,3 +176,14 @@
 .hljs-title, .hljs-function, .hljs-name, .hljs-section { color: #7cc4ff; }
 .hljs-variable, .hljs-template-variable, .hljs-type, .hljs-params { color: #f4c6ff; }
 .hljs-deletion { color: #ff7b8f; }
+
+/* Phones: drop the timeline rail and icons so the cards get the full width. */
+@media (max-width: 639px) {
+  .vertical-timeline { width: 100%; }
+  .vertical-timeline::before,
+  .vertical-timeline .vertical-timeline-element-icon,
+  .vertical-timeline .vertical-timeline-element-content::before,
+  .vertical-timeline .vertical-timeline-element-content-arrow { display: none !important; }
+  .vertical-timeline .vertical-timeline-element { margin: 0 0 16px; }
+  .vertical-timeline .vertical-timeline-element-content { margin-left: 0; border-radius: 16px; }
+}

@@ -32,7 +32,7 @@ const ExperienceCard = ({ experience }) => (
     }
   >
     <div>
-      <h3 className="text-white text-[24px] font-bold">{experience.title}</h3>
+      <h3 className="text-white text-[20px] sm:text-[24px] font-bold">{experience.title}</h3>
       <p className="text-secondary text-[16px] font-semibold" style={{ margin: 0 }}>
         {experience.company_name}
       </p>
@@ -53,7 +53,7 @@ const ExperienceCard = ({ experience }) => (
       {experience.points?.map((point, index) => (
         <li
           key={`experience-point-${index}`}
-          className="text-white-100 text-[14px] pl-1 tracking-wider"
+          className="text-white-100 text-[14px] pl-1 sm:tracking-wider"
         >
           {point}
         </li>
@@ -65,13 +65,13 @@ const ExperienceCard = ({ experience }) => (
 const Experience = () => (
   <>
     <motion.div variants={textVariant()}>
-      <p className={`${styles.sectionSubText} text-center`}>
+      <p className={`${styles.sectionSubText} sm:text-center`}>
         What I have done so far
       </p>
-      <h2 className={`${styles.sectionHeadText} text-center`}>Work Experience</h2>
+      <h2 className={`${styles.sectionHeadText} sm:text-center`}>Work Experience</h2>
     </motion.div>
 
-    <div className="mt-20 flex flex-col">
+    <div className="mt-6 sm:mt-20 flex flex-col">
       <VerticalTimeline>
         {experiences.map((experience, index) => (
           <ExperienceCard key={`experience-${index}`} experience={experience} />

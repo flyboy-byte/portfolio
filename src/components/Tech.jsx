@@ -16,11 +16,14 @@ const Tech = () => {
   }, []);
 
   return (
-    <div className="flex flex-row flex-wrap justify-center gap-10">
+    <div className={isMobile ? "grid grid-cols-4 gap-x-2 gap-y-5 justify-items-center" : "flex flex-row flex-wrap justify-center gap-10"}>
       {technologies.map(({ name, icon }) =>
         isMobile ? (
           <div key={name} className="flex flex-col items-center gap-2 w-16">
-            <img src={icon} alt={name} className="w-12 h-12 object-contain" />
+            {/* light disc like the desktop balls, so dark icons stay visible */}
+            <span className="w-14 h-14 rounded-full bg-[#fff8eb] flex items-center justify-center">
+              <img src={icon} alt={name} className="w-8 h-8 object-contain" />
+            </span>
             <p className="text-white text-xs text-center leading-tight">{name}</p>
           </div>
         ) : (
