@@ -1,6 +1,7 @@
-import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs, threejs, bash, gmLogo, aseLogo, hamLogo, dragTree, discTracker, portfolioSite, moomooTrader, crosslight, riscvPico } from "../assets";
+import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs, threejs, bash, cLang, rust, kotlin, gmLogo, aseLogo, hamLogo, dragTree, fencecraft, focusFence, riscvPico, discTracker } from "../assets";
   export const navLinks = [
     { id: "about", title: "About" },
+    { id: "projects", title: "Projects" },
     { id: "work", title: "Credentials" },
     { id: "contact", title: "Contact" },
   ];
@@ -15,6 +16,7 @@ import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs
     { name: "Arduino", icon: arduino }, { name: "Python", icon: python },
     { name: "TypeScript", icon: typescript }, { name: "React", icon: reactjs },
     { name: "Three.js", icon: threejs }, { name: "Bash", icon: bash },
+    { name: "C", icon: cLang }, { name: "Rust", icon: rust }, { name: "Kotlin", icon: kotlin },
   ];
   export const experiences = [
     {
@@ -31,15 +33,15 @@ import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs
       title: "ASE Certified Technician",
       company_name: "National Institute for Automotive Service Excellence",
       icon: aseLogo, iconBg: "#0a1628", date: "Active",
-      points: [
-        "A1 — Engine Repair: cylinder head, valve train, lubrication/cooling systems, and engine mechanical diagnosis.",
-        "A6 — Electrical/Electronic Systems: charging, starting, lighting, and body electrical diagnosis.",
-        "A4 — Steering & Suspension: alignment theory, component inspection, and ride-height diagnosis.",
-        "A5 — Brakes: hydraulic systems, ABS, and friction system service.",
-        "A7 — Heating & Air Conditioning: HVAC system diagnosis, refrigerant handling, and climate control service.",
-        "A9 — Light Vehicle Diesel Engines: diesel fuel systems, emissions, and engine mechanical diagnosis.",
-        "A3 — Manual Drive Train & Axles: clutch systems, manual transmissions, drive shafts, and axle/differential service.",
-        "A2 — Automatic Transmission/Transaxle: hydraulic circuits, electronic controls, clutch packs, and transmission diagnosis and overhaul.",
+      badges: [
+        { code: "A1", name: "Engine Repair" },
+        { code: "A2", name: "Automatic Transmission" },
+        { code: "A3", name: "Manual Drive Train & Axles" },
+        { code: "A4", name: "Steering & Suspension" },
+        { code: "A5", name: "Brakes" },
+        { code: "A6", name: "Electrical & Electronics" },
+        { code: "A7", name: "Heating & A/C" },
+        { code: "A9", name: "Light Vehicle Diesel" },
       ],
     },
     {
@@ -55,32 +57,25 @@ import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs
   ];
   export const projects = [
     {
-      name: "crosslight",
-      description: "Fork of the Crosspoint e-reader firmware — added a full Bible reader, UI tweaks, and utility improvements on top of the base C firmware.",
-      tags: [{ name: "C", color: "blue-text-gradient" }, { name: "Embedded", color: "green-text-gradient" }, { name: "Firmware", color: "pink-text-gradient" }],
-      image: crosslight,
-      source_code_link: "https://github.com/flyboy-byte/crosslight",
-    },
-    {
-      name: "drag-tree",
+      name: "DragTree",
       description: "NHRA Pro Tree drag strip reaction timer — an Expo React Native app for accurate practice starts at the track.",
       tags: [{ name: "TypeScript", color: "blue-text-gradient" }, { name: "React Native", color: "green-text-gradient" }, { name: "Expo", color: "pink-text-gradient" }],
       image: dragTree,
       source_code_link: "https://github.com/flyboy-byte/drag-tree",
     },
     {
-      name: "disc-tracker",
-      description: "Self-hosted disc golf bag tracker — multi-user disc library with flight path visualization, stability filters, and CSV import/export.",
-      tags: [{ name: "Python", color: "blue-text-gradient" }, { name: "Flask", color: "green-text-gradient" }, { name: "Self-hosted", color: "pink-text-gradient" }],
-      image: discTracker,
-      source_code_link: "https://github.com/flyboy-byte/disc-tracker",
+      name: "Fencecraft",
+      description: "Open-source design for a virtual-fence GPS collar for cattle: collar firmware, LoRa base station and a ranch app.",
+      tags: [{ name: "Python", color: "blue-text-gradient" }, { name: "LoRa", color: "green-text-gradient" }, { name: "Embedded", color: "pink-text-gradient" }],
+      image: fencecraft,
+      source_code_link: "https://github.com/flyboy-byte/fencecraft",
     },
     {
-      name: "portfolio",
-      description: "This site — a 3D interactive portfolio built with React, Three.js, and Tailwind, deployed via GitHub Actions to a custom domain.",
-      tags: [{ name: "React", color: "blue-text-gradient" }, { name: "Three.js", color: "green-text-gradient" }, { name: "Vite", color: "pink-text-gradient" }],
-      image: portfolioSite,
-      source_code_link: "https://github.com/flyboy-byte/portfolio",
+      name: "Focus Fence",
+      description: "Android accountability app that blocks adult sites, with optional on-device screen checks and partners who are told when protection changes.",
+      tags: [{ name: "Kotlin", color: "blue-text-gradient" }, { name: "Android", color: "green-text-gradient" }, { name: "On-device AI", color: "pink-text-gradient" }],
+      image: focusFence,
+      source_code_link: "https://github.com/flyboy-byte/focusfence",
     },
     {
       name: "riscv-pico",
@@ -90,10 +85,19 @@ import { carWrench, arduino, linux, radioTower, git, python, typescript, reactjs
       source_code_link: "https://github.com/flyboy-byte/riscv-pico",
     },
     {
-      name: "moomoo-trader",
-      description: "Systematic strategy research and paper-trading platform on the Moomoo API — three validated strategies with backtesting, walk-forward validation, and live dashboards. Paper trading only, no live orders.",
-      tags: [{ name: "Python", color: "blue-text-gradient" }, { name: "Trading", color: "green-text-gradient" }, { name: "Backtesting", color: "pink-text-gradient" }],
-      image: moomooTrader,
-      source_code_link: "https://github.com/flyboy-byte/moomoo-trader",
+      name: "Disc Tracker",
+      description: "Self-hosted disc golf bag tracker — multi-user disc library with flight path visualization, stability filters, and CSV import/export.",
+      tags: [{ name: "TypeScript", color: "blue-text-gradient" }, { name: "Android", color: "green-text-gradient" }, { name: "Self-hosted", color: "pink-text-gradient" }],
+      image: discTracker,
+      source_code_link: "https://github.com/flyboy-byte/disc-tracker",
     },
+  ];
+
+// Merged pull requests in other people's projects (counted December 2026).
+  export const contributions = [
+    { name: "tangency-labs", detail: "CAD kernel and app, Rust", count: 30, query: "org:tangency-labs" },
+    { name: "bluechetti/solidcraft", detail: "Parametric 3D CAD", count: 5, query: "repo:bluechetti/solidcraft" },
+    { name: "tokalot", detail: "Voice typing", count: 2, query: "repo:sidewinderzz/tokalot" },
+    { name: "SprayCalc", detail: "", count: 1, query: "repo:sidewinderzz/SprayCalc" },
+    { name: "cadcraft", detail: "2D CAD, Rust", count: 1, query: "repo:storytold/cadcraft" },
   ];

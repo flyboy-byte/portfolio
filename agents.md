@@ -136,14 +136,7 @@ portfolio/
 ├── agents.md               # This file
 ├── public/
 │   ├── CNAME               # "logannightingale.com" — do not remove
-│   ├── Resume.pdf          # Served at logannightingale.com/Resume.pdf
-│   └── papers/             # Hosted whitepapers
-│       ├── ai-apis-report.pdf
-│       ├── ham-radio-math.pdf
-│       ├── t1d-field-guide.pdf
-│       ├── qualcomm-kernel.html
-│       ├── arch-dell-latitude.html
-│       └── hp-p1005-arch.html
+│   └── Resume.pdf          # Served at logannightingale.com/Resume.pdf
 └── src/
     ├── App.jsx             # Root — section render order
     ├── main.jsx            # ReactDOM.createRoot entry
@@ -160,7 +153,6 @@ portfolio/
     │   ├── About.jsx       # Bio service cards
     │   ├── Experience.jsx  # Vertical timeline
     │   ├── Tech.jsx        # Tech stack display — 3D balls (desktop) / flat icons (mobile)
-    │   ├── Papers.jsx      # Whitepapers section
     │   ├── Works.jsx       # Project cards
     │   ├── Contact.jsx     # EmailJS contact form
     │   ├── Loader.jsx      # 3D canvas loading fallback
@@ -183,7 +175,7 @@ This is the only file that needs editing for most content changes. It imports im
 
 ### Section render order in App.jsx
 ```
-Navbar → Hero → About → Experience → Tech → Papers → Works → Contact
+Navbar → Hero → About → Works → Contributions → Experience → Tech → Contact
 ```
 
 ### navLinks
@@ -242,20 +234,6 @@ Project card art is self-hosted in `public/projects/<name>.svg` (640x400, motif-
 export const myProject = "/projects/repo-name.svg";
 ```
 
-### papers (Papers/Whitepapers section)
-```js
-{
-  title: "Paper Title",
-  description: "One or two sentence description.",
-  tags: ["Tag1", "Tag2", "Tag3"],
-  link: "https://logannightingale.com/papers/filename.pdf",
-},
-```
-Steps to add a new paper:
-1. Push the file (PDF or HTML) to `public/papers/filename.ext`
-2. Append the entry to the `papers` array in `constants/index.js`
-3. Use `logannightingale.com/papers/` as the base URL (not the old `flyboy-byte.github.io/portfolio/papers/`)
-
 ---
 
 ## Component Notes and Gotchas
@@ -288,10 +266,6 @@ Steps to add a new paper:
 - **react-tilt v1 does NOT forward `onClick`** — clicking the Tilt does nothing if you put onClick on it
 - Fix is in place: each card is wrapped in `<a href={source_code_link} target="_blank" rel="noopener noreferrer">`
 - Do not move onClick back to the `<Tilt>` component
-
-### Papers.jsx
-- Cards use `onClick={() => window.open(link, "_blank")}` — this is fine because PaperCard is a plain `div`, not react-tilt
-- Layout: full-width stacked cards (not a grid), each with title, description, tags, and an external link icon
 
 ### Contact.jsx
 - EmailJS credentials: service `service_vsyd175`, template `template_31v002c`, public key `zIP85NMwB3QCVNrho`
@@ -350,7 +324,7 @@ import { ..., MySection } from "./components";
 - Only files inside `public/` are served by the deployed site (Vite copies `public/` → `dist/` at build time)
 - Files at the **repo root** are NOT served — they are invisible to the live site
 - Correct URL pattern: `logannightingale.com/filename.ext` for `public/filename.ext`
-- Papers are at `logannightingale.com/papers/filename.ext` for `public/papers/filename.ext`
+- Old white papers are archived in `docs/papers/` and are not served
 
 ---
 

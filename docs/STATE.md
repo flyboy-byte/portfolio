@@ -2,6 +2,12 @@
 
 Status: live and healthy (2026-10-23). Last deployed commit `6b75e59` (CI green). Read this first, then the doc for whatever you touch: `docs/3D_PLAN.md` (hero scene), `docs/BLOG_PLAN.md` and `docs/BLOG.md` (blog), `docs/ARCHITECTURE.md`, `agents.md` (content and design system). Where docs conflict with this file, the topic doc wins; update the pointer here.
 
+## Content refresh (PR 1, live once merged)
+- Projects: DragTree, Fencecraft, Focus Fence, riscv-pico, Disc Tracker. Page order: intro, projects, merged pull requests, credentials, tech, contact.
+- Pull request counts are static in `src/constants/index.js` (`contributions`, counted December 2026).
+- Contact form stays on EmailJS. The subject is repeated inside `message`, because the dashboard template may not use `{{subject}}`.
+- Project cards carry no shipped/prototype/tested labels (Logan's call).
+
 ## What is live (all verified deployed)
 - 2026-10-18: ASE A2 added; PC and planet glTFs self-hosted in `public/models/`; optimized `pc-mobile.glb` for phones; mobile hero polish.
 - 2026-10-19: blog scaffold, invisible (no posts published, no nav link). See `docs/BLOG_PLAN.md`.

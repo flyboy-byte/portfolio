@@ -11,6 +11,7 @@ import About from "./About";
 import Tech from "./Tech";
 import Experience from "./Experience";
 import Works from "./Works";
+import Contributions from "./Contributions";
 import Contact from "./Contact";
 
 export {
@@ -20,6 +21,7 @@ export {
   Tech,
   Experience,
   Works,
+  Contributions,
   Contact,
   EarthCanvas,
   BallCanvas,
