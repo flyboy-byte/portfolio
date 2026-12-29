@@ -4,6 +4,13 @@ import { OrbitControls, Preload, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
 import CanvasLoader from "../Loader";
 import SolderStation from "./SolderStation";
+import { log3d } from "../Debug3D";
+
+// URL flags to narrow down a crash on a real device: ?nobench drops the soldering
+// bench, ?bare drops the glow, fan colours and cursor blink.
+const flags = new URLSearchParams(window.location.search);
+const NO_BENCH = flags.has("nobench");
+const BARE = flags.has("bare");
 
 const DESKTOP_GLTF = "/models/desktop_pc/scene.gltf";
 const MOBILE_GLB = "/models/pc-mobile.glb";
@@ -50,7 +57,8 @@ const Computer = ({ url, isMobile }) => {
   const blink = useRef({ mat: null, on: null, off: null, state: true });
 
   useEffect(() => {
-    reduceMotion.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    reduceMotion.current = BARE || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    log3d(`desk: ${isMobile ? "phone" : "desktop"}, bench ${!NO_BENCH}, bare ${BARE}`);
     // phones get less anisotropy to save GPU time and memory
     const max = Math.min(gl.capabilities.getMaxAnisotropy(), isMobile ? 4 : 16);
     let screen = null;
@@ -134,7 +142,7 @@ const Computer = ({ url, isMobile }) => {
       <pointLight intensity={1} />
       <group ref={group} position={isMobile ? [-0.15, 0, 0.55] : [0, 0, 0]}>
         <primitive object={scene} scale={0.75} position={[0, -3.25, -1.5]} rotation={[-0.01, -0.2, -0.1]}>
-          <SolderStation />
+          {!NO_BENCH && <SolderStation />}
         </primitive>
       </group>
     </mesh>
@@ -162,7 +170,7 @@ const ComputersCanvas = () => {
       shadows={!isMobile}
       dpr={isMobile ? [1, 1.5] : [1, 2]}
       camera={{ position: [20, 3, 5], fov: isMobile ? 52 : 25 }}
-      gl={{ preserveDrawingBuffer: true }}
+      gl={{ preserveDrawingBuffer: !isMobile }}
       style={{ touchAction: isMobile ? "pan-y" : undefined }}
     >
       <Suspense fallback={<CanvasLoader />}>
