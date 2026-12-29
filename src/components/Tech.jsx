@@ -1,10 +1,11 @@
 import React, { useState, useEffect, Suspense } from "react";
 import { BallCanvas } from "./canvas";
+import CanvasBoundary from "./CanvasBoundary";
 import { SectionWrapper } from "../hoc";
 import { technologies } from "../constants";
 
 const Tech = () => {
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(() => window.matchMedia("(max-width: 768px)").matches);
 
   useEffect(() => {
     const mq = window.matchMedia("(max-width: 768px)");
@@ -24,7 +25,9 @@ const Tech = () => {
           </div>
         ) : (
           <div key={name} className="w-28 h-28">
-            <Suspense fallback={null}><BallCanvas icon={icon} /></Suspense>
+            <CanvasBoundary fallback={<img src={icon} alt={name} className="w-full h-full p-6 object-contain" />}>
+              <Suspense fallback={null}><BallCanvas icon={icon} /></Suspense>
+            </CanvasBoundary>
           </div>
         )
       )}
